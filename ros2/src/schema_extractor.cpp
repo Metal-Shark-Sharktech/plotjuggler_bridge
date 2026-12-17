@@ -19,7 +19,7 @@
 
 #include "pj_bridge_ros2/schema_extractor.hpp"
 
-#include <ament_index_cpp/get_package_share_directory.hpp>
+#include <ament_index_cpp/get_package_share_path.hpp>
 #include <fstream>
 #include <mutex>
 #include <shared_mutex>
@@ -84,7 +84,7 @@ bool SchemaExtractor::build_message_definition_recursive(
   if (msg_content.empty()) {
     std::string package_share_dir;
     try {
-      package_share_dir = ament_index_cpp::get_package_share_directory(package_name);
+      package_share_dir = ament_index_cpp::get_package_share_path(package_name).string();
     } catch (const std::exception& e) {
       return false;
     }
